@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>南京旅游</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index_2.css') }}" />
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <h1>Art Voyage Dashboard</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('homepage') }}">homepage</a></li>
+        <li><a href="{{ url_for('user') }}">User</a></li>
+        <li><a href="{{ url_for('travel_projects') }}" class="active">Travel</a></li>
+        <li><a href="{{ url_for('inventory') }}">Inventory</a></li>
+        <li class="dropdown">
+          <a href="#">Transactions</a>
+          <div class="dropdown-content">
+            <a href="{{ url_for('payment_artwork') }}">Artwork Purchase Records</a>
+            <a href="{{ url_for('payment_donation') }}">Donation & Fundraising Records</a>
+            <a href="{{ url_for('order_records') }}">Order Records</a>
+            <a href="{{ url_for('sales_statistics') }}">Sales Statistics</a>
+          </div>
+        </li>
+        <li class="dropdown">
+          <a href="{{ url_for('login') }}">log in</a>
+          <div class="dropdown-content">
+            <a href="{{ url_for('register') }}">register</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>Manage Travel Project</h1>
+      <p>Start to set program.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="route-plans">
+      <h2>Project Overview Table</h2>
+      <div class="project-management">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search by name or destination..." />
+        </div>
+
+        <div class="project-table">
+          <table id="projectTable">
+            <thead>
+              <tr>
+                <th>Project ID</th>
+                <th>Project Name</th>
+                <th>Date</th>
+                <th>Total Capacity</th>
+                <th>Registered</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              {% for project in projects %}
+              <tr data-id="{{ project.ProjectID }}">
+                <td>{{ project.ProjectID }}</td>
+                <td>{{ project.ProjectName }}</td>
+                <td>{{ project.Date }}</td>
+                <td>{{ project.Capacity }}</td>
+                <td>{{ project.Registered }}</td>
+                <td>
+                  <button class="edit-btn">Edit</button>
+                  <button class="delete-btn">Delete</button>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <button id="toggleFormBtn" style="cursor: pointer; text-align: center;">Add New Travel Project</button>
+
+    <div class="form-container" id="formContainer" style="display: none;">
+      <form class="project-form" id="addProjectForm">
+        <div class="form-row">
+          <label for="projectName">Project Name:</label>
+          <input type="text" id="projectName" name="projectName" required />
+        </div>
+        <div class="form-row">
+          <label for="destination">Date</label>
+          <input type="text" id="destination" name="destination" required />
+        </div>
+        <div class="form-row">
+          <label for="capacity">Total Capacity:</label>
+          <input type="number" id="capacity" name="capacity" required />
+        </div>
+        <div class="form-row">
+          <label for="current">Current Registration:</label>
+          <input type="number" id="current" name="current" value="0" required />
+        </div>
+        <button type="submit">Add Project</button>
+      </form>
+    </div>
+  </main>
+
+  <br /><br />
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About Art Voyage</h4>
+          <p>Art that Travels, Stories that Heal</p>
+          <p>艺术随行，疗愈人心 </p>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <p>tel：025-12345678</p>
+          <p>email：info@artvoyage.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 misy350 copyright</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.delete-btn').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const row = this.closest('tr');
+          const projectId = row.getAttribute('data-id');
+
+          if (confirm('确定要删除该项目吗？')) {
+            fetch('/delete_travel_project', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ProjectID: projectId })
+            })
+            .then(response => response.json())
+            .then(data => {
+              if (data.success) {
+                alert(data.message);
+                row.remove();
+              } else {
+                alert('删除失败: ' + data.message);
+              }
+            })
+            .catch(error => {
+              console.error('请求出错:', error);
+              alert('请求失败');
+            });
+          }
+        });
+      });
+    });
+
+    function bindEditButtons() {
+      document.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.onclick = function () {
+          const row = btn.closest('tr');
+          const cells = row.querySelectorAll('td');
+          if (btn.textContent === 'Edit') {
+            btn.textContent = 'Confirm';
+            cells[1].innerHTML = `<input type="text" value="${cells[1].textContent}" />`;
+            cells[2].innerHTML = `<input type="text" value="${cells[2].textContent}" />`;
+            cells[3].innerHTML = `<input type="number" value="${cells[3].textContent}" />`;
+          } else {
+            const ProjectID = cells[0].textContent.trim();
+            const ProjectName = cells[1].querySelector('input').value;
+            const Date = cells[2].querySelector('input').value;
+            const Capacity = cells[3].querySelector('input').value;
+
+            fetch('/edit_travel_project', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ProjectID, ProjectName, Date, Capacity }),
+            })
+            .then(res => res.json())
+            .then(data => {
+              if (data.success) {
+                cells[1].textContent = ProjectName;
+                cells[2].textContent = Date;
+                cells[3].textContent = Capacity;
+                btn.textContent = 'Edit';
+              } else {
+                alert('Update failed: ' + data.message);
+              }
+            })
+            .catch(() => alert('Request error'));
+          }
+        };
+      });
+    }
+
+    document.getElementById('toggleFormBtn').onclick = function() {
+      const formContainer = document.getElementById('formContainer');
+      formContainer.style.display = formContainer.style.display === 'none' ? 'block' : 'none';
+    };
+
+    document.getElementById('addProjectForm').onsubmit = function(event) {
+      event.preventDefault();
+      const projectName = document.getElementById('projectName').value;
+      const destination = document.getElementById('destination').value;
+      const capacity = document.getElementById('capacity').value;
+      const current = document.getElementById('current').value;
+
+      fetch('/add_travel_project', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ProjectName: projectName,
+          Date: destination,
+          Capacity: capacity,
+          Current: current
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          alert('Project added successfully!');
+          document.getElementById('addProjectForm').reset();
+          location.reload();
+        } else {
+          alert('Failed to add project: ' + data.message);
+        }
+      })
+      .catch(() => alert('Request error'));
+    };
+
+    window.onload = () => {
+      bindEditButtons();
+    };
+  </script>
+  <script>
+    document.getElementById('searchInput').addEventListener('input', function () {
+      const keyword = this.value.toLowerCase();
+      const rows = document.querySelectorAll('#tableBody tr');
+  
+      rows.forEach(row => {
+        const projectName = row.cells[1].textContent.toLowerCase();
+        const date = row.cells[2].textContent.toLowerCase();
+  
+        const visible = projectName.includes(keyword) || date.includes(keyword);
+        row.style.display = visible ? '' : 'none';
+      });
+    });
+  </script>
+  
+</body>
+</html>

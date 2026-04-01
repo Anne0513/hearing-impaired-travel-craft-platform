@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details - Art Voice: Silk Road Cultural Exploration - Art Voyage Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Page-specific styles */
+        /* ...existing code... */
+        .nav-links .dropdown {
+            position: relative;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            z-index: 100;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .nav-links .dropdown-content a {
+            color: #2c3e50;
+            padding: 12px 18px;
+            text-decoration: none;
+            display: block;
+            transition: background 0.2s;
+            border-radius: 5px;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #f2f2f2;
+            color: #85A982;
+        }
+
+        /* ...existing code... */
+        .main-content {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #85A982;
+            /* Consistent with new CSS theme color */
+            margin: 10px auto 0;
+        }
+
+        .project-details-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            /* Two-column layout: left main content, right sidebar */
+            gap: 40px;
+            align-items: flex-start;
+            /* Align sidebar content from the top */
+        }
+
+        @media (max-width: 992px) {
+            .project-details-grid {
+                grid-template-columns: 1fr;
+                /* Single column on smaller screens */
+            }
+        }
+
+        /* Left Main Content Section */
+        .main-info-section {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            margin-bottom: 30px;
+        }
+
+        .main-image-container {
+            width: 100%;
+            height: 450px;
+            /* Fixed height, image will adapt */
+            background-color: #eee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            position: relative;
+            /* For positioning arrows */
+        }
+
+        .main-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Crop image to fill container */
+            border-radius: 8px;
+            transition: opacity 0.5s ease-in-out;
+            /* Smooth transition for image change */
+        }
+
+        /* Arrow buttons for image gallery */
+        .gallery-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            opacity: 0.8;
+            /* Slightly transparent by default */
+        }
+
+        .gallery-nav-btn:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+            opacity: 1;
+        }
+
+        .gallery-nav-btn.left {
+            left: 10px;
+        }
+
+        .gallery-nav-btn.right {
+            right: 10px;
+        }
+
+
+        .thumbnail-gallery {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            /* Allow scrolling if too many thumbnails */
+            padding-bottom: 5px;
+            /* Spacing for scrollbar */
+            justify-content: center;
+            /* Center thumbnails if fewer than max */
+        }
+
+        .thumbnail-gallery img {
+            width: 100px;
+            /* Fixed thumbnail width */
+            height: 70px;
+            /* Fixed thumbnail height */
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .thumbnail-gallery img.active-thumbnail,
+        .thumbnail-gallery img:hover {
+            border-color: #85A982;
+            /* Highlight selected/hovered thumbnail */
+            transform: translateY(-2px);
+        }
+
+        /* Detailed Description */
+        .details-section h2 {
+            font-size: 28px;
+            color: #3f51b5;
+            /* Or use theme color */
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #85A982;
+            /* Underline for subheadings */
+        }
+
+        .details-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .details-section ul {
+            list-style: disc;
+            /* Bullet points */
+            margin-left: 25px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .details-section ul li {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        /* Right Sidebar Section */
+        .sidebar-section {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            /* Sticky positioning for sidebar */
+            top: 100px;
+            /* Distance from top, ensures it's not covered by navbar */
+        }
+
+        .price-tag {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #e67e22;
+            /* Price color */
+            margin-bottom: 25px;
+            padding: 10px 0;
+            background-color: #fffaf0;
+            /* Price background */
+            border-radius: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .form-group select,
+        .form-group input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .quantity-input-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .quantity-input-group button {
+            background-color: #eee;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .quantity-input-group button:hover {
+            background-color: #ddd;
+        }
+
+        .quantity-input-group input {
+            text-align: center;
+            appearance: textfield;
+            -moz-appearance: textfield;
+            /* Remove arrows for Firefox number input */
+        }
+
+        .quantity-input-group input::-webkit-outer-spin-button,
+        .quantity-input-group input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            /* Remove arrows for Chrome/Safari number input */
+            margin: 0;
+        }
+
+        .quantity-input-group input[type="number"] {
+            flex-grow: 1;
+            margin: 0 5px;
+            min-width: 60px;
+            /* Ensure input field is wide enough */
+        }
+
+        .remaining-spots {
+            font-size: 15px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .remaining-spots strong {
+            color: #e67e22;
+            /* Highlight remaining spots number */
+            font-size: 17px;
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #85A982;
+            /* Theme color */
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 25px;
+        }
+
+        .register-button:hover {
+            background-color: #729670;
+            /* Darker shade of theme color */
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home')  }}" >Home</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('touring') }}" class="active">Touring</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('visual') }}">Data Visualization</a>
+                    </div>
+                </li>
+                <li><a href="{{ url_for('products') }}" >Products</a></li>
+                <li><a href="{{ url_for('personal') }}" >Personal Center</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login')  }}" >log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1 class="section-title">Project Details</h1>
+
+            <div class="project-details-grid">
+                <div class="main-info-section">
+                    <h1 class="project-title">Art Voice: Silk Road Cultural Exploration</h1>
+
+                    <div class="image-gallery">
+                        <div class="main-image-container">
+                            <img id="mainProjectImage"
+                                src="{{ url_for('static', filename='img/placeholder_main_1.jpg') }}"
+                                alt="Main Project Image 1">
+
+                            <button class="gallery-nav-btn left" onclick="navigateGallery(-1)">&#10094;</button> <button
+                                class="gallery-nav-btn right" onclick="navigateGallery(1)">&#10095;</button>
+                        </div>
+                        <div class="thumbnail-gallery" id="thumbnailGallery">
+                            <img src="{{ url_for('static', filename='img/placeholder_main_1.jpg') }}"
+                                data-main-src="{{ url_for('static', filename='img/placeholder_main_1.jpg') }}"
+                                alt="Thumbnail 1" onclick="changeMainImage(this)" class="active-thumbnail">
+                            <img src="{{ url_for('static', filename='img/placeholder_thumb_2.jpg') }}"
+                                data-main-src="{{ url_for('static', filename='img/placeholder_thumb_2.jpg') }}"
+                                alt="Thumbnail 2" onclick="changeMainImage(this)">
+                            <img src="{{ url_for('static', filename='img/placeholder_thumb_3.jpg') }}"
+                                data-main-src="{{ url_for('static', filename='img/placeholder_thumb_3.jpg') }}"
+                                alt="Thumbnail 3" onclick="changeMainImage(this)">
+                            <img src="{{ url_for('static', filename='img/placeholder_thumb_4.jpg') }}"
+                                data-main-src="{{ url_for('static', filename='img/placeholder_thumb_4.jpg') }}"
+                                alt="Thumbnail 4" onclick="changeMainImage(this)">
+                        </div>
+                    </div>
+
+                    <div class="details-section">
+                        <h2>Project Introduction</h2>
+                        <p>
+                            This is a deep cultural exploration journey into the heart of the ancient Silk Road. We will
+                            follow the footsteps of history, visiting the Terracotta Army, Giant Wild Goose Pagoda, and
+                            Muslim Quarter in Xi'an, the ancient capital, experiencing its rich historical heritage and
+                            diverse ethnic culture. What makes this trip special is the arrangement for interactions
+                            with local hearing-impaired artists, where participants can learn intangible cultural
+                            heritage crafts firsthand and experience the charm of traditional culture.
+                        </p>
+                        <p>
+                            The journey aims to provide participants with an immersive cultural learning platform, while
+                            also building a bridge for hearing-impaired artists to showcase their talents and promote
+                            exchange. We hope that through the combination of art and travel, more people will
+                            understand and support hearing-impaired culture.
+                        </p>
+
+                        <h2>Itinerary</h2>
+                        <ul>
+                            <li><b>Day 1:</b> Arrive in Xi'an, check into hotel, free time to explore and taste local
+                                specialties.</li>
+                            <li><b>Day 2:</b> Visit the Terracotta Army Museum of Emperor Qinshihuang, marveling at the
+                                eighth wonder of the world. In the afternoon, visit Huaqing Pool.</li>
+                            <li><b>Day 3:</b> Explore the Giant Wild Goose Pagoda and Ci'en Temple, learning about
+                                Buddhist
+                                culture. In the afternoon, visit Shaanxi History Museum.</li>
+                            <li><b>Day 4:</b> Hearing-Impaired Artist Interactive Workshop**: Learn intangible cultural
+                                heritage crafts like paper-cutting and shadow puppetry, interacting face-to-face with
+                                artists.</li>
+                            <li><b>Day 5:</b> Explore the Muslim Quarter, taste authentic snacks, and experience the
+                                local
+                                street culture. Free time for shopping or relaxation in the afternoon.</li>
+                            <li><b>Day 6:</b> After breakfast, conclude the pleasant journey and transfer to the
+                                airport.
+                            </li>
+                        </ul>
+
+                        <h2>Services Included</h2>
+                        <ul>
+                            <li>Comfortable hotel accommodation for the entire trip (5 nights).</li>
+                            <li>All transportation costs during the itinerary (including airport transfers).</li>
+                            <li>Entrance fees to all attractions listed in the itinerary.</li>
+                            <li>Professional Chinese-speaking tour guide service.</li>
+                            <li>Fees for the special hearing-impaired artist interactive workshop.</li>
+                            <li>Daily breakfast and some specialty lunches.</li>
+                            <li>Travel accident insurance.</li>
+                        </ul>
+
+                        <h2>Services Not Included</h2>
+                        <ul>
+                            <li>Round-trip airfare/train tickets to Xi'an.</li>
+                            <li>Meals not mentioned in the itinerary and personal expenses.</li>
+                            <li>Tips for guides and drivers.</li>
+                            <li>Additional expenses incurred due to personal reasons (e.g., medical expenses, excess
+                                baggage fees, etc.).</li>
+                        </ul>
+
+                        <h2>Important Notes</h2>
+                        <p>
+                            Please prepare relevant travel documents in advance. It is recommended to wear comfortable
+                            shoes and clothing, and prepare for sun protection. Some activities in this trip involve
+                            interacting with hearing-impaired individuals; we will provide necessary auxiliary tools
+                            (such as sign language interpreters or text aids) and encourage active participation. Please
+                            respect local customs and traditions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+
+                    <div class="price-tag">¥1280 Onwards</div>
+                    <form method="post" action="{{ url_for('xiansubmit') }}">
+
+
+                        <div class="form-group">
+                            <label for="date-select">Select Date/Session</label>
+                            <select id="date-select" name="date">
+                                {% for d in date_options %}
+                                <option value="{{ d }}">{{ d }}</option>
+                                {% endfor %}
+                            </select>
+
+
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label for="quantity-select">Number of Participants</label>
+                            <div class="quantity-input-group">
+                                <button type="button" onclick="changeQuantity(-1)">-</button>
+                                <input type="number" id="quantity-select" name="quantity" value="1" min="1" max="10"
+                                    readonly>
+                                <button type="button" onclick="changeQuantity(1)">+</button>
+                            </div>
+                            <p class="remaining-spots">
+                                Remaining Spots: <strong id="remainingSpots">{{ capacity if capacity is defined else 8
+                                    }}</strong> people
+                            </p>
+                        </div>
+
+
+                        <button class="register-button" type="submit" onclick>Register Now</button>
+
+
+                        {% if msg %}
+                        <p style="color:red;">{{ msg }}</p>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Art Voyage</h4>
+                    <p>Art that Travels, Stories that Heal</p>
+                    <p>艺术随行，疗愈人心 </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>tel：025-12345678</p>
+                    <p>email：info@artvoyage.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 misy350 copyright</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentImageIndex = 0; // Tracks the currently displayed image
+
+        // Function to update the main image and active thumbnail
+        function updateGallery(index) {
+            const mainImage = document.getElementById('mainProjectImage');
+            const thumbnails = document.querySelectorAll('.thumbnail-gallery img');
+
+            // Ensure index is within bounds
+            if (index < 0) {
+                index = thumbnails.length - 1; // Loop to last image
+            } else if (index >= thumbnails.length) {
+                index = 0; // Loop to first image
+            }
+            currentImageIndex = index; // Update global index
+
+            const newMainSrc = thumbnails[currentImageIndex].getAttribute('data-main-src');
+
+            // Apply fade-out effect, then change src, then fade-in
+            mainImage.style.opacity = '0'; // Start fade out
+            setTimeout(() => {
+                mainImage.src = newMainSrc;
+                mainImage.style.opacity = '1'; // Fade in new image
+            }, 300); // Match this duration with CSS transition time
+
+            // Remove active class from all thumbnails
+            thumbnails.forEach(thumb => thumb.classList.remove('active-thumbnail'));
+            // Add active class to the current thumbnail
+            thumbnails[currentImageIndex].classList.add('active-thumbnail');
+
+            // Scroll the active thumbnail into view if necessary
+            thumbnails[currentImageIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        // Handles clicks on individual thumbnails
+        function changeMainImage(clickedThumbnail) {
+            const thumbnails = document.querySelectorAll('.thumbnail-gallery img');
+            const clickedIndex = Array.from(thumbnails).indexOf(clickedThumbnail);
+            if (clickedIndex !== -1 && clickedIndex !== currentImageIndex) {
+                updateGallery(clickedIndex);
+            }
+        }
+
+        // Handles clicks on left/right navigation arrows
+        function navigateGallery(direction) {
+            updateGallery(currentImageIndex + direction);
+        }
+
+        // JavaScript for Quantity Selector (remains unchanged)
+        function changeQuantity(delta) {
+            const quantityInput = document.getElementById('quantity-select');
+            let currentValue = parseInt(quantityInput.value);
+            const minValue = parseInt(quantityInput.min);
+            const maxValue = parseInt(quantityInput.max);
+
+            let newValue = currentValue + delta;
+
+            if (newValue >= minValue && newValue <= maxValue) {
+                quantityInput.value = newValue;
+            } else if (newValue < minValue) {
+                quantityInput.value = minValue; // Prevent going below min
+            } else if (newValue > maxValue) {
+                quantityInput.value = maxValue; // Prevent going above max
+            }
+        }
+
+        // Initialize gallery on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const thumbnails = document.querySelectorAll('.thumbnail-gallery img');
+            if (thumbnails.length > 0) {
+                // Set the initial main image based on the first thumbnail's data-main-src
+                document.getElementById('mainProjectImage').src = thumbnails[0].getAttribute('data-main-src');
+                thumbnails[0].classList.add('active-thumbnail');
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<form method="post" action="/hw7q1submit">
+
+    <div class="mb-3">
+        <label for="productID" class="form-label">Product ID</label>
+        <input type="number" name="ProductID" value="{{pid}}" class="form-control" id="productID"
+            aria-describedby="emailHelp">
+        <div id="emailHelp" class="form-text">Provide a product ID for modifying a product record . Leave it blank for
+            adding a new product.
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="productName" class="form-label">Product Name</label>
+        <input type="text" name="ProductName" value="{{pname}}" class="form-control" id="productName">
+    </div>
+
+    <div class="mb-3">
+        <label for="supplierID" class="form-label">Supplier ID</label>
+        <select name="SupplierID" class="form-select" aria-label="Default select example">
+            {% for supplier in Suppliers %}
+            <option value="{{supplier['SupplierID']}}" {% if sid==supplier['SupplierID'] %} selected {%endif%}>
+                {{supplier['SupplierID']}}</option>
+            {% endfor %}
+          </select>
+    </div>
+
+
+    <div class="mb-3">
+        <label for="categoryID" class="form-label">Category ID</label>
+        <select name="CategoryID" class="form-select" min="1" max="8">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+        </select>        
+    </div>
+
+    <div class="mb-3">
+        <label for="unitsInStock" class="form-label">Units in Stock</label>
+        <input type="number" name="UnitsInStock" class="form-control" id="unitsInStock">
+    </div>
+
+    <div class="mb-3">
+        <label for="unitPrice" class="form-label">Unit Price</label>
+        <input type="number" name="UnitPrice" step="0.01" class="form-control" id="unitPrice">
+    </div>
+
+
+
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<ul>
+    {% for message in messages%}
+    <li>{{message}}</li>
+    {% endfor%}
+</ul>
+{% endif %}
+{% endwith %}
+
+{% endblock content %}

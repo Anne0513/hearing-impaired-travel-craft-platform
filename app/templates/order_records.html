@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .logo h1 {
+            color: #33513c;
+        }
+
+        body {
+            font-family: Arial;
+            background: #f8f9f5;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #43694e;
+            font-size: 2rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: #6e8c6c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.6rem 1rem;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #43694e;
+        }
+
+        .carousel-container {
+            max-width: 600px;
+            margin: 1rem auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-slide {
+            display: none;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+
+        .fade {
+            animation: fadeEffect 1.5s;
+        }
+
+        @keyframes fadeEffect {
+            from {
+                opacity: .4
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage Dashboard</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('homepage') }}">homepage</a></li>
+                <li><a href="{{ url_for('user') }}">User</a></li>
+                <li><a href="{{ url_for('travel_projects') }}">Travel</a></li>
+                <li><a href="{{ url_for('inventory') }}">Inventory</a></li>
+                <li class="dropdown">
+                    <a href="#" class="active">Transactions</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('payment_artwork') }}">Artwork Purchase Records</a>
+                        <a href="{{ url_for('payment_donation') }}">Donation & Fundraising Records</a>
+                        <a href="{{ url_for('order_records') }}" class="active">Order Records</a>
+                        <a href="{{ url_for('sales_statistics') }}">Sales Statistics</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login') }}">log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <br>
+    <div class="container">
+        <h1>Order Records Form</h1>
+        <div style="text-align:center; margin:1rem auto;">
+            <span style="color:#6e8c6c;">Step 1:</span> Fill Info →
+            <span style="color:#aaa;">Step 2:</span> Submit →
+            <span style="color:#aaa;">Step 3:</span> Done
+        </div>
+
+        <div class="carousel-container">
+            <div class="carousel-slide fade">
+                <img src="{{ url_for('static', filename='img/img9.jpg') }}" alt="Art 1">
+            </div>
+            <div class="carousel-slide fade">
+                <img src="{{ url_for('static', filename='img/img4.jpg') }}" alt="Art 2">
+            </div>
+            <div class="carousel-slide fade">
+                <img src="{{ url_for('static', filename='img/img7.jpg') }}" alt="Art 3">
+            </div>
+        </div>
+
+        <form method="POST" action="{{ url_for('submit_order') }}">
+            <input type="email" name="user_email" placeholder="User Email"required>
+            <input type="text" name="product_name" placeholder="Project Name" required>
+            <input type="date" name="order_date" required>
+            <input type="number" name="quantity" placeholder="Order Quanityt"required>
+            
+            <select name="order_status" required>
+                <option disabled selected value="">Select Order Status</option>
+                <option>Pending</option>
+                <option>Shipped</option>
+                <option>Delivered</option>
+                <option>Cancelled</option>
+            </select>
+
+            <textarea name="order_notes" placeholder="Order Notes (optional)" rows="3"></textarea>
+
+            <button type="submit" id="submitBtn">Submit</button>
+            <button type="reset">Clear</button>
+        </form>
+
+
+        <p style="text-align:center; margin-top:2rem;">
+            <strong>Total Orders:</strong> 125 |
+            <strong>Pending:</strong> 22 |
+            <strong>Shipped:</strong> 94 |
+            <strong>Cancelled:</strong> 9
+        </p>
+
+    </div>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault(); // 阻止默认表单提交行为
+            const btn = document.getElementById("submitBtn");
+            btn.innerText = "Submitting...";
+            btn.disabled = true;
+
+            // 模拟延迟处理
+            setTimeout(() => {
+                alert("Order submitted successfully!");
+                btn.innerText = "Submit";
+                btn.disabled = false;
+            }, 1500);
+        }
+    </script>
+
+    <script>
+        let slideIndex = 0;
+        carousel();
+
+        function carousel() {
+            let slides = document.getElementsByClassName("carousel-slide");
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1 }
+            slides[slideIndex - 1].style.display = "block";
+            setTimeout(carousel, 3000); // 每3秒切换
+        }
+    </script>
+
+</body>
+
+</html>

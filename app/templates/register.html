@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home')  }}" >Home</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('touring') }}">Touring</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('visual') }}">Data Visualization</a>
+                    </div>
+                </li>
+                <li><a href="{{ url_for('products') }}">Products</a></li>
+                <li><a href="{{ url_for('personal') }}">Personal Center</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login')  }}" class="active">log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="form-container">
+        <h2>Register</h2>
+        <form name="regForm" action="/register" onsubmit="return validateForm()" method="post">
+            <!-- 用户ID -->
+            <label for="userid">User ID</label>
+            <input type="number" name="userid" required min="1">
+            <span class="error-message" id="userid-error"></span>
+
+            <!-- 用户名 -->
+            <label for="username">Username</label>
+            <input type="text" name="username" required>
+            <span class="error-message" id="username-error"></span>
+
+            <!-- 电话号码 -->
+            <label for="phone">Phone</label>
+            <input type="phone" name="phone" placeholder="11 digits" required>
+            <span class="error-message" id="phone-error"></span>
+
+            <!-- 电子邮箱 -->
+            <label for="useremail">User Email</label>
+            <input type="email" name="useremail" required>
+            <span class="error-message" id="useremail-error"></span>
+
+            <!-- 密码 -->
+            <label for="userpassword">UserPassword</label>
+            <input type="password" name="userpassword" required>
+            <span class="error-message" id="password-error"></span>
+
+            <!-- 确认密码 -->
+            <input type="password" name="confirmPassword" placeholder="Confirm Password" required>
+            <span class="error-message" id="confirmPassword-error"></span>
+
+            <input type="submit" value="Register">
+        </form>
+        <div class="login-link">
+            Already have an account?<a href="{{ url_for('login')  }}"> Login</a>
+        </div>
+
+        <!-- 注册成功消息区域 -->
+        <div id="success-message" class="success-message" style="display:none;">
+            Registration Successful! You will be automatically redirected to the login page...
+        </div>
+    </div>
+
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Art that Travels, Stories that Heal</p>
+                    <p>艺术随行，疗愈人心 </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Tel: 025-12345678</p>
+                    <p>Email: info@artvoyage.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 misy350 copyright</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+</body>
+
+</html>

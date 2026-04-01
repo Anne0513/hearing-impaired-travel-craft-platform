@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Inventory Record</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/survey.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo"><h1>Art Voyage Dashboard</h1></div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('homepage') }}">homepage</a></li>
+        <li><a href="{{ url_for('user') }}">User</a></li>
+        <li><a href="{{ url_for('travel_projects') }}">Travel</a></li>
+        <li><a href="{{ url_for('inventory') }}" class="active">Inventory</a></li>
+        <!-- 省略其他导航项 -->
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>Add New Inventory Record</h1>
+      <p>Fill in the form below to add a new record</p>
+    </div>
+  </header>
+
+  <div class="content">
+    <h2>Inventory Add Form</h2>
+    <form id="addInventoryForm" method="post" action="{{ url_for('submit_inventory') }}">
+      
+      <div class="form-group">
+        <label for="product-id">Product ID</label>
+        <select id="product-id" name="product_id">
+          <option value="">-- Select Product ID --</option>
+          {% for p in products %}
+          <option value="{{ p.ProductID }}">{{ p.ProductID }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="product-name">Product Name</label>
+        <input type="text" id="product-name" name="product_name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="sold">Sold Quantity</label>
+        <input type="number" id="sold" name="sold" min="1" value="1" required />
+      </div>
+
+      <div class="form-group">
+        <label for="user-id">User ID</label>
+        <input type="text" id="user-id" name="user_id" required />
+      </div>
+
+      <div class="form-group">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required />
+      </div>
+
+      <div class="submit-button">
+        <input type="submit" value="Submit New Record" />
+      </div>
+    </form>
+  </div>
+<script>
+
+  const products = {{ products_dict | tojson }};
+
+  const productIdSelect = document.getElementById('product-id');
+  const productNameInput = document.getElementById('product-name');
+
+  productIdSelect.addEventListener('change', () => {
+    const selectedId = productIdSelect.value;
+    if (selectedId === 'manual' || selectedId === '') {
+      productNameInput.value = '';
+      productNameInput.readOnly = false;
+      productNameInput.required = true;
+    } else if (products[selectedId]) {
+      productNameInput.value = products[selectedId];
+      productNameInput.readOnly = true;  // 禁止修改，自动填充
+      productNameInput.required = true;
+    } else {
+      productNameInput.value = '';
+      productNameInput.readOnly = false;
+      productNameInput.required = true;
+    }
+  });
+</script>
+
+</body>
+</html>

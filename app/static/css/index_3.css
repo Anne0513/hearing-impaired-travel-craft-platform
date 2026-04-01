@@ -1,0 +1,564 @@
+.page-header {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../img/a.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 6rem 0;
+    margin-bottom: 3rem;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+
+/* 推荐行程样式 */
+       .route-plans {
+            padding: 4rem 0;
+        }
+
+       .route-plans h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            margin-top: -4rem;
+        }
+
+       .route-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+       .tab-btn {
+            padding: 1rem 2rem;
+            border: none;
+            background-color: #f5f5f5;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+       .tab-btn.active {
+            background-color: #333;
+            color: white;
+        }
+
+       .day-plan {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+       .day-plan h3 {
+            margin-bottom: 2rem;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+       .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+       .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #333;
+        }
+
+       .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+       .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #333;
+        }
+
+       .time {
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+       .activity h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+       .activity p {
+            color: #666;
+        }
+
+       .route-content {
+            display: none;
+        }
+
+       .route-content.active {
+            display: block;
+        }
+
+
+
+/* 季节游玩指南样式 */
+
+.seasonal-guide {
+    padding: 4rem 0;
+    background-color: #f9f9f9;
+}
+
+.seasonal-guide h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2rem;
+    margin-top: -4.5rem;
+}
+
+.season-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.season-card {
+    position: relative;
+    height: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.season-card.spring {
+    background-image: url('../img/nanjing_005.jpg');
+}
+
+.season-card.summer {
+    background-image: url('../img/nanjing_006.jpg');
+}
+
+.season-card.autumn {
+    background-image: url('../img/b23.jpg');
+}
+
+.season-card.winter {
+    background-image: url('../img/b24.jpg');
+}
+
+.season-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: white;
+}
+
+.season-content h3 {
+    margin-bottom: 1rem;
+}
+
+.season-content ul {
+    list-style: none;
+}
+
+.season-content li {
+    margin-bottom: 0.5rem;
+}
+
+
+/* 实用贴士样式 */
+
+.travel-tips {
+    padding: 4rem 0;
+}
+
+.travel-tips h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2rem;
+    margin-top: -4.5rem;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.tip-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.tip-card:hover {
+    transform: translateY(-10px);
+}
+
+.tip-icon {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.tip-card h3 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.tip-card ul {
+    list-style: none;
+}
+
+.tip-card li {
+    margin-bottom: 0.8rem;
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    .route-tabs {
+        flex-wrap: wrap;
+    }
+    .tab-btn {
+        width: calc(50% - 0.5rem);
+    }
+    .season-card {
+        height: 250px;
+    }
+}
+
+.project-table {
+    width: 100%;
+    margin: 2rem 0;
+    overflow-x: auto;
+  }
+  
+  .project-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+  
+  .project-table thead {
+    background-color: #f5f5f5;
+  }
+  
+  .project-table th, .project-table td {
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .project-table th {
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .project-table td {
+    color: #555;
+  }
+  
+  .project-table tr:hover {
+    background-color: #f9f9f9;
+  }
+  
+  .edit-btn,
+  .delete-btn {
+    padding: 6px 12px;
+    margin: 0 4px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  
+  .edit-btn {
+    background-color: #4CAF50;
+    color: white;
+  }
+  
+  .delete-btn {
+    background-color: #f44336;
+    color: white;
+  }
+  .project-management {
+    width: 100%;
+    max-width: 1100px;
+    margin: 2rem auto;
+  }
+  
+  .search-bar {
+    margin-bottom: 1rem;
+    text-align: right;
+  }
+  
+  .search-bar input {
+    padding: 8px 12px;
+    width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .project-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .project-table th, .project-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+  }
+  
+  .project-table th {
+    background-color: #f2f2f2;
+  }
+  
+  .edit-btn, .delete-btn {
+    padding: 5px 10px;
+    margin: 2px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .edit-btn {
+    background-color: #4CAF50;
+    color: white;
+  }
+  
+  .delete-btn {
+    background-color: #f44336;
+    color: white;
+  }
+  
+  .pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    gap: 10px;
+  }
+  
+  .pagination button {
+    padding: 5px 12px;
+    border: 1px solid #ccc;
+    background-color: white;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  
+  .pagination button.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+  }
+    
+  .search-bar {
+    display: flex;
+    align-items: center;
+    width: 300px;
+    margin-bottom: 20px;
+  }
+  
+  .search-icon {
+    font-size: 1.2rem;
+    margin-right: 8px;
+    color: gray;
+  }
+  
+  .search-bar input {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+
+  
+  .project-form {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 600px;
+  }
+  
+  .project-form .form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+  }
+  
+  .project-form label {
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+  
+  .project-form input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .project-form button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .project-form button:hover {
+    background-color: #0056b3;
+  }
+
+  
+  #toggleFormBtn {
+    margin-top: -60px;  /* 只保留底部间距 */
+    margin-bottom: 30px;
+
+  }
+  
+  .form-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px; /* 去掉多余下边距 */
+  }
+  
+  /* 表格容器 */
+.table-container {
+  overflow-x: auto;
+  margin-bottom: 30px;
+}
+
+/* 表格基本样式 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  background-color: white;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 1rem;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #f2f2f2;
+  color: #333;
+  font-weight: bold;
+}
+
+td {
+  color: #555;
+}
+
+tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* 搜索栏样式 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  width: 300px;
+  margin: 20px 0;
+}
+
+.search-icon {
+  font-size: 1.2rem;
+  margin-right: 8px;
+  color: gray;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* 分页按钮样式 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+  gap: 10px;
+}
+
+.pagination button {
+  padding: 5px 12px;
+  border: 1px solid #ccc;
+  background-color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.pagination button:hover {
+  background-color: #eee;
+}
+
+.pagination button.active {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between; /* 左右两端对齐 */
+  align-items: center; /* 垂直居中 */
+  margin-bottom: 1rem; /* 标题和内容间距 */
+}
+
+#addRecordBtn {
+  padding: 6px 12px;
+  border: none;
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+#addRecordBtn:hover {
+  background-color: #45a049;
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>南京旅游</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index_3.css') }}" />
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <h1>Art Voyage Dashboard</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('homepage') }}">homepage</a></li>
+            <li><a href="{{ url_for('user') }}">User</a></li>
+            <li><a href="{{ url_for('travel_projects') }}">Travel</a></li>
+            <li><a href="{{ url_for('inventory') }}" class="active">Inventory</a></li>
+            <li class="dropdown">
+                <a href="#">Transactions</a>
+                <div class="dropdown-content">
+                    <a href="{{ url_for('payment_artwork') }}">Artwork Purchase Records</a>
+                    <a href="{{ url_for('payment_donation') }}">Donation & Fundraising Records</a>
+                    <a href="{{ url_for('order_records') }}">Order Records</a>
+                    <a href="{{ url_for('sales_statistics') }}">Sales Statistics</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="{{ url_for('login') }}">log in</a>
+                <div class="dropdown-content">
+                    <a href="{{ url_for('register') }}">register</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+      <div class="container">
+          <h1>Manage Product Inventory</h1>
+          <p>Start to set program.</p>
+      </div>
+  </header>
+
+  <main class="container">
+    <section class="inventory-section">
+      <h2>Current Inventory</h2>
+
+      <!-- 搜索框 -->
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="inventorySearch" placeholder="Search by product name...">
+      </div>
+
+      <!-- 当前库存表格 -->
+      <div class="inventory-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Product ID</th>
+              <th>Product Name</th>
+              <th>Stock</th>
+              <th>Total Sold</th>
+              <th>Latest Date</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody">
+            {% for row in inventory_data %}
+            <tr>
+              <td>{{ row.ProductID }}</td>
+              <td>{{ row.ProductName }}</td>
+              <td>{{ row.Stock }}</td>
+              <td>{{ row.TotalSold }}</td>
+              <td>{{ row.LatestDate }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="record-section">
+      <h2 style="margin: 0;">Inventory Record</h2>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <!-- 搜索框 -->
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="recordSearch" placeholder="Search by product name...">
+        </div>
+        <button id="addRecordBtn" style="padding: 6px 12px; border: none; background-color: #4CAF50; color: white; border-radius: 6px; cursor: pointer;">
+          Add New Record
+        </button>
+      </div>
+
+      <!-- 变动记录表格 -->
+      <div class="record-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Product ID</th>
+              <th>Product Name</th>
+              <th>Sold</th>
+              <th>User ID</th>
+              <th>Date</th>
+
+            </tr>
+          </thead>
+          <tbody id="recordTableBody">
+            {% for record in record_data %}
+            <tr>
+              <td>{{ record.ProductID }}</td>
+              <td>{{ record.ProductName }}</td>
+              <td>{{ record.Sold }}</td>
+              <td>{{ record.UserID }}</td>
+              <td>{{ record.Date }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <br /><br />
+  <footer>
+      <div class="container">
+          <div class="footer-content">
+              <div class="footer-section">
+                  <h4>About Art Voyage</h4>
+                  <p>Art that Travels, Stories that Heal</p>
+                  <p>艺术随行，疗愈人心 </p>
+              </div>
+              <div class="footer-section">
+                  <h4>Contact Us</h4>
+                  <p>tel：025-12345678</p>
+                  <p>email：info@artvoyage.com</p>
+              </div>
+          </div>
+          <div class="footer-bottom">
+              <p>&copy; 2025 misy350 copyright</p>
+          </div>
+      </div>
+  </footer>
+
+  <script>
+    // 搜索功能 - Current Inventory
+    document.getElementById('inventorySearch').addEventListener('input', function() {
+      const keyword = this.value.toLowerCase();
+      const rows = document.querySelectorAll('#inventoryTableBody tr');
+      rows.forEach(row => {
+        const name = row.cells[1].textContent.toLowerCase();
+        row.style.display = name.includes(keyword) ? '' : 'none';
+      });
+    });
+
+    // 搜索功能 - Inventory Record
+    document.getElementById('recordSearch').addEventListener('input', function() {
+      const keyword = this.value.toLowerCase();
+      const rows = document.querySelectorAll('#recordTableBody tr');
+      rows.forEach(row => {
+        const name = row.cells[1].textContent.toLowerCase();
+        row.style.display = name.includes(keyword) ? '' : 'none';
+      });
+    });
+
+    // 添加记录按钮示例跳转
+    document.getElementById('addRecordBtn').addEventListener('click', function() {
+      window.location.href = '{{ url_for("survey") }}';  // 修改为你的页面路由
+    });
+  </script>
+</body>
+
+</html>

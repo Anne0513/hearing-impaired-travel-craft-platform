@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Data Visualization - Art Voyage Dashboard</title>
+    <!-- FusionCharts Library -->
+    <script type="text/javascript" src="https://cdn.fusioncharts.com/fusioncharts/latest/fusioncharts.js"></script>
+    <script type="text/javascript"
+        src="https://cdn.fusioncharts.com/fusioncharts/latest/themes/fusioncharts.theme.fusion.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <style>
+        .nav-links .dropdown {
+            position: relative;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            z-index: 100;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .nav-links .dropdown-content a {
+            color: #2c3e50;
+            padding: 12px 18px;
+            text-decoration: none;
+            display: block;
+            transition: background 0.2s;
+            border-radius: 5px;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #f2f2f2;
+            color: #85A982;
+        }
+
+        .center-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+            background: #f7f7f7;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            padding: 24px 32px 18px 32px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .center-form label {
+            width: 100%;
+            margin: 12px 0 4px 0;
+            font-weight: 500;
+            display: block;
+        }
+
+        .center-form input[type="text"],
+        .center-form input[type="number"] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .center-form button {
+            margin-top: 16px;
+            width: 100%;
+            padding: 10px 0;
+            background: #2d3e50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .center-form button:hover {
+            background: #1a2533;
+        }
+
+        .form-section-title {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1600px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 30px 40px 40px 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home')  }}" >Home</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('touring') }}">Touring</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('visual') }}">Data Visualization</a>
+                    </div>
+                </li>
+                <li><a href="{{ url_for('products') }}" class="active">Products</a></li>
+                <li><a href="{{ url_for('personal') }}" >Personal Center</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login')  }}" >log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <h2>Visualization of Remaining Quotas for Each Tour Project</h2>
+        <div id="chart-container"></div>
+
+        <!-- Add Project Form -->
+        <h3 class="form-section-title">Add New Tour Project</h3>
+        <form method="post" action="{{ url_for('add_project') }}" class="center-form">
+            <label for="project_id">Project ID:</label>
+            <input type="number" id="project_id" name="project_id" required>
+            <label for="project_name">Project Name:</label>
+            <input type="text" id="project_name" name="project_name" required>
+            <label for="date">Date:</label>
+            <input type="text" id="date" name="date" required>
+            <label for="capacity">Capacity:</label>
+            <input type="number" id="capacity" name="capacity" required>
+            <label for="user_id">User ID:</label>
+            <input type="number" id="user_id" name="user_id" required>
+            <button type="submit">Add Project</button>
+        </form>
+
+        <!-- Add Product Form -->
+        <h3 class="form-section-title">Add New Product</h3>
+        <form method="post" action="{{ url_for('add_product') }}" class="center-form">
+            <label for="product_id">Product ID:</label>
+            <input type="number" id="product_id" name="product_id" required>
+            <label for="product_name">Product Name:</label>
+            <input type="text" id="product_name" name="product_name" required>
+            <label for="stock">Stock:</label>
+            <input type="number" id="stock" name="stock" required>
+            <label for="sold">Sold:</label>
+            <input type="number" id="sold" name="sold" required>
+            <label for="price">Price:</label>
+            <input type="number" id="price" name="price" required>
+            <label for="user_id_product">User ID:</label>
+            <input type="number" id="user_id_product" name="user_id" required>
+            <button type="submit">Add Product</button>
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <ul style="color:green;">
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+    </div>
+    <script>
+        // Data from backend
+        const chartData = {{ chart_data| tojson | safe }};
+        FusionCharts.ready(function () {
+            var myChart = new FusionCharts({
+                type: 'column2d',
+                renderAt: 'chart-container',
+                width: '100%',
+                height: '680',
+                dataFormat: 'json',
+                dataSource: {
+                    "chart": {
+                        "caption": "Remaining Quotas for Each Tour Project",
+                        "xAxisName": "Project (ID)",
+                        "yAxisName": "Remaining Quota",
+                        "theme": "fusion"
+                    },
+                    "data": chartData
+                }
+            });
+            myChart.render();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Center - Art Voyage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/personal.css') }}">
+    <script src="{{ url_for('static', filename='js/personal.js') }}"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home')  }}" >Home</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('touring') }}">Touring</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('visual') }}">Data Visualization</a>
+                    </div>
+                </li>
+                <li><a href="{{ url_for('products') }}">Products</a></li>
+                <li><a href="{{ url_for('personal') }}" class="active">Personal Center</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login')  }}" >log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="profile-sidebar">
+            <div class="user-info">
+                <div class="avatar-container">
+                    <img src="{{ url_for('static', filename='img/photo.jpg') }}" alt="User avatar" class="avatar"
+                        id="user-avatar">
+                    <button class="edit-avatar-btn" onclick="document.getElementById('avatar-upload').click()">Change
+                        Avatar</button>
+                    <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                </div>
+                <h2 id="username-display">Username</h2>
+                <p id="user-email">user@example.com</p>
+            </div>
+            <ul class="profile-menu">
+                <li class="active"><a href="#personal-info">Personal Info</a></li>
+                <li><a href="#my-orders">My Orders</a></li>
+            </ul>
+        </div>
+
+        <div class="profile-content">
+            <div id="personal-info" class="profile-section">
+                <div class="section-header">
+                    <h3>Personal Information</h3>
+                    <button id="edit-info-btn" class="edit-btn">Edit Profile</button>
+                </div>
+
+                <form id="profile-form" class="info-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="userid">UserID</label>
+                        <input type="text" id="userid" name="userid" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                        <span class="error-message" id="username-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" required>
+                        <span class="error-message" id="phone-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="useremail">UserEmail</label>
+                        <input type="email" id="useremail" name="useremail" required>
+                        <span class="error-message" id="email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" min="1" max="120">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="gender" value="1"> Male</label>
+                            <label><input type="radio" name="gender" value="2"> Female</label>
+                            <label><input type="radio" name="gender" value="0"> Other</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="occupation">Occupation</label>
+                        <input type="text" id="occupation" name="occupation">
+                    </div>
+                    <div class="form-group">
+                        <label for="userpassword">UserPassword</label>
+                        <input type="password" id="userpassword" name="userpassword" placeholder="Enter new password">
+                        <span class="error-message" id="password-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                            placeholder="Confirm new password">
+                        <span class="error-message" id="confirmPassword-error"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancel-edit">Cancel</button>
+                        <button type="submit" class="save-btn">Save Changes</button>
+                    </div>
+                </form>
+
+                <div id="profile-info" class="info-display">
+                    <div class="info-row">
+                        <span class="info-label">UserID:</span>
+                        <span class="info-value" id="display-userid">10001</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Username:</span>
+                        <span class="info-value" id="display-username">user123</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Phone:</span>
+                        <span class="info-value" id="display-phone">13800138000</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">UserEmail:</span>
+                        <span class="info-value" id="display-email">user@example.com</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Age:</span>
+                        <span class="info-value" id="display-age">25</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Gender:</span>
+                        <span class="info-value" id="display-gender">Male</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Occupation:</span>
+                        <span class="info-value" id="display-occupation">Designer</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">UserPassword:</span>
+                        <span class="info-value">********</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="success-message" class="success-message" style="display: none;">
+                Personal information updated successfully!
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Art that Travels, Stories that Heal</p>
+                    <p>艺术随行，疗愈人心 </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Tel: 025-12345678</p>
+                    <p>Email: info@artvoyage.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 misy350 copyright</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">    
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage Dashboard</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('homepage') }}" class="active">homepage</a></li>
+                <li><a href="{{ url_for('user') }}">User</a></li>
+                <li><a href="{{ url_for('travel_projects') }}">Travel</a></li>
+                <li><a href="{{ url_for('inventory') }}">Inventory</a></li>
+                <li class="dropdown">
+                    <a href="#">Transactions</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('payment_artwork') }}">Artwork Purchase Records</a>
+                        <a href="{{ url_for('payment_donation') }}">Donation & Fundraising Records</a>
+                        <a href="{{ url_for('order_records') }}">Order Records</a>
+                        <a href="{{ url_for('sales_statistics') }}">Sales Statistics</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login') }}">log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+
+    <div class="highlight">
+      <h2>Welcome! Art Voyage Administrator</h2>
+    </div>
+    <div class="content">      
+        <div class="center">
+          <p>Welcome to the Art Voyage administrator dashboard. Here, you can publish and manage travel projects and cultural products, oversee participant registrations, maintain inventory for creative goods, and review payment records and sales reports. This platform provides you with all the tools needed to efficiently coordinate and monitor the entire program, ensuring smooth operation and successful project delivery.
+          </p>
+        </div>
+    </div>
+
+
+    <main class="container">
+        <section class="features">
+            <div class="feature-card">
+                <img src="{{ url_for('static', filename='img/index_1.png') }}" alt="">
+                <h3>Travel Project Management</h3>
+                <p>Manage travel programs and participant information.</p>
+            </div>
+            <div class="feature-card">
+                <img src="{{ url_for('static', filename='img/index_2.png') }}" alt="">
+                <h3>Cultural Product Inventory</h3>
+                <p>Track and manage creative product stock.</p>
+            </div>
+            <div class="feature-card">
+                <img src="{{ url_for('static', filename='img/index_3.png') }}" alt="">
+                <h3>Cultural Product Transactions</h3>
+                <p>Monitor payments and analyze sales.</p>
+            </div>
+            
+        </section>
+
+    </main>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Art Voyage</h4>
+                    <p>Art that Travels, Stories that Heal</p>
+                    <p>艺术随行，疗愈人心 </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>tel：025-12345678</p>
+                    <p>email：info@artvoyage.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 misy350 copyright</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

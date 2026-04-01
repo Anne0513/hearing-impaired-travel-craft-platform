@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtVoyage - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home')  }}" class="active">Home</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('touring') }}">Touring</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('visual') }}">Data Visualization</a>
+                    </div>
+                </li>
+                <li><a href="{{ url_for('products') }}">Products</a></li>
+                <li><a href="{{ url_for('personal') }}">Personal Center</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login')  }}">log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="banner">
+        <ul class="slides">
+            <li class="slide active"><img src="{{ url_for('static', filename='img/art1.jpg') }}"
+                    alt="Deaf artist creating artwork"></li>
+            <li class="slide"><img src="{{ url_for('static', filename='img/art2.jpg') }}" alt="Art exhibition"></li>
+            <li class="slide"><img src="{{ url_for('static', filename='img/art3.jpg') }}" alt="Cultural journey"></li>
+        </ul>
+        <button class="carousel-btn prev" aria-label="Previous">
+            <button class="carousel-btn next" aria-label="Next">></button>
+
+            <div class="indicators">
+                <span class="indicator active" data-index="0"></span>
+                <span class="indicator" data-index="1"></span>
+                <span class="indicator" data-index="2"></span>
+            </div>
+
+            <div class="slider-text">
+                <h2>Art Without Boundaries</h2>
+                <p>Empowering artists through travel and creativity</p>
+            </div>
+    </div>
+
+    <div class="mission-section">
+        <div class="container">
+            <h2 class="section-title">Our Mission</h2>
+            <div class="mission-content">
+                <div class="mission-text">
+                    <p>ArtVoyage is a non-profit organization dedicated to creating an accessible travel and social
+                        platform for the deaf community. We address the communication barriers that deaf individuals
+                        often face in travel and leisure environments.</p>
+                    <p>Through visual communication support and shared travel experiences, our program not only
+                        expands
+                        their social networks but also fosters a stronger sense of inclusion and belonging. We
+                        provide a
+                        platform for talented deaf artists to showcase their work and connect with a wider audience.
+                    </p>
+                </div>
+                <div class="mission-image">
+                    <img src="{{ url_for('static', filename='img/mission.jpg') }}" alt="Our mission">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-section">
+        <div class="container">
+            <h2 class="section-title">Platform Features</h2>
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <img src="{{ url_for('static', filename='img/feature1.jpg') }}" alt="Travel programs">
+                    <h3>Cultural Tours</h3>
+                    <p>Organizing meaningful creative journeys for deaf artists</p>
+                </div>
+
+
+                <div class="feature-card">
+                    <img src="{{ url_for('static', filename='img/feature2.jpg') }}" alt="Cultural products">
+                    <h3>Cultural Shop</h3>
+                    <p>Purchase unique products supporting deaf artists</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="projects-section">
+        <div class="container">
+            <h2 class="section-title">Current Projects</h2>
+            <div class="projects-grid">
+
+                <div class="project-card large">
+                    <img src="{{ url_for('static', filename='img/project1.jpg') }}" alt="Silent Shop">
+                    <div class="project-overlay">
+                        <h3>Silent Shop</h3>
+                        <p>Creating accessible shopping experiences</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="{{ url_for('static', filename='img/project2.jpg') }}" alt="Community exhibition">
+                    <div class="project-overlay">
+                        <h3>Community Exhibitions</h3>
+                        <p>A platform for artists to showcase their work</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Art that Travels, Stories that Heal</p>
+                    <p>艺术随行，疗愈人心 </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Tel: 025-12345678</p>
+                    <p>Email: info@artvoyage.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 misy350 copyright</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

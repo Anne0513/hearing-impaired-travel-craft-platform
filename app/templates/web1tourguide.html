@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Tour Projects - Art Voyage Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .nav-links .dropdown {
+            position: relative;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            z-index: 100;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .nav-links .dropdown-content a {
+            color: #2c3e50;
+            padding: 12px 18px;
+            text-decoration: none;
+            display: block;
+            transition: background 0.2s;
+            border-radius: 5px;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #f2f2f2;
+            color: #85A982;
+        }
+
+        /* Page-specific styles (not general styles, retained) */
+        .main-content {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #85A982;
+            /* Consistent with new CSS theme color */
+            margin: 10px auto 0;
+        }
+
+        /* Filter & Search Area */
+        .filter-search-area {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .filter-group input[type="text"],
+        .filter-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .search-bar {
+            flex-grow: 2;
+            min-width: 300px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .filter-buttons .apply-btn {
+            background-color: #85A982;
+            /* Consistent with new CSS theme color */
+            color: #fff;
+        }
+
+        .filter-buttons .apply-btn:hover {
+            background-color: #729670;
+            /* Darker shade of the new theme color */
+        }
+
+        .filter-buttons .reset-btn {
+            background-color: #e0e0e0;
+            color: #555;
+        }
+
+        .filter-buttons .reset-btn:hover {
+            background-color: #d5d5d5;
+        }
+
+        /* Tour Project List */
+        .tour-project-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            display: none;
+            /* Hide all by default, then show with JS */
+        }
+
+        .project-card.active {
+            display: flex;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card-image {
+            width: 100%;
+            height: 200px;
+            background-color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777;
+            font-size: 18px;
+            object-fit: cover;
+        }
+
+        .project-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .project-card-description {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-card-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .project-card-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e67e22;
+            /* Price color remains orange */
+        }
+
+        .project-card-tags {
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .project-card-tag {
+            display: inline-block;
+            background-color: #e8f0fe;
+            color: #3f51b5;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-right: 8px;
+        }
+
+        .project-card-button {
+            display: inline-block;
+            background-color: #85A982;
+            /* Consistent with new CSS theme color */
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .project-card-button:hover {
+            background-color: #729670;
+            /* Darker shade of the new theme color */
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 50px;
+            gap: 10px;
+        }
+
+        .pagination a {
+            display: inline-block;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            color: #555;
+            text-decoration: none;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .pagination a.active,
+        .pagination a:hover {
+            background-color: #85A982;
+            /* Consistent with new CSS theme color */
+            color: #fff;
+            border-color: #85A982;
+        }
+
+        .pagination span {
+            padding: 10px 5px;
+            color: #777;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+
+
+            .user-auth {
+                width: 100%;
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            .filter-search-area {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group,
+            .search-bar {
+                min-width: unset;
+                width: 100%;
+            }
+
+            .filter-buttons {
+                justify-content: center;
+            }
+
+            .tour-project-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home')  }}" >Home</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('touring') }}" class="active">Touring</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('visual') }}">Data Visualization</a>
+                    </div>
+                </li>
+                <li><a href="{{ url_for('products') }}">Products</a></li>
+                <li><a href="{{ url_for('personal') }}" >Personal Center</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login')  }}" >log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1 class="section-title">Browse Tour Projects</h1>
+
+            <div class="filter-search-area">
+                <div class="search-bar filter-group">
+                    <label for="search-input">Search Tour Projects</label>
+                    <input type="text" id="search-input"
+                        placeholder="Enter keywords, e.g., Cultural Tour, Natural Scenery...">
+                </div>
+
+                <div class="filter-group">
+                    <label for="destination-select">Destination</label>
+                    <select id="destination-select">
+                        <option value="">All</option>
+                        <option value="Beijing">Beijing</option>
+                        <option value="Shanghai">Shanghai</option>
+                        <option value="Guangzhou">Guangzhou</option>
+                        <option value="Xi'an">Xi'an</option>
+                        <option value="Chengdu">Chengdu</option>
+                        <option value="Guilin">Guilin</option>
+                        <option value="Dali">Dali</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="price-range-select">Price Range</label>
+                    <select id="price-range-select">
+                        <option value="">All</option>
+                        <option value="0-500">¥0 - ¥500</option>
+                        <option value="501-1000">¥501 - ¥1000</option>
+                        <option value="1001-2000">¥¥1001 - ¥2000</option>
+                        <option value="2001-5000">¥2001 - ¥5000</option>
+                        <option value="5001+">¥5000+</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="theme-select">Theme</label>
+                    <select id="theme-select">
+                        <option value="">All</option>
+                        <option value="Cultural Exploration">Cultural Exploration</option>
+                        <option value="Natural Scenery">Natural Scenery</option>
+                        <option value="Outdoor Adventure">Outdoor Adventure</option>
+                        <option value="Art Experience">Art Experience</option>
+                        <option value="Food Tour">Food Tour</option>
+                    </select>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="apply-btn" onclick="applyFilters()">Apply Filters</button>
+                    <button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+                </div>
+            </div>
+
+            <div class="tour-project-list" id="tour-project-list">
+                <div class="project-card" data-destination="Xi'an" data-price="1280"
+                    data-theme="Cultural Exploration Art Experience">
+                    <div class="project-card-image">
+                        <img src="{{ url_for('static', filename='img/tour_silk_road.jpg') }}"
+                            alt="Art Voice Silk Road Journey" alt="Art Voice Silk Road Journey">
+                    </div>
+                    <div class="project-card-content">
+                        <div>
+                            <h3 class="project-card-title">Art Voice: Silk Road Cultural Exploration</h3>
+                            <div class="project-card-tags">
+                                <span class="project-card-tag">Cultural Exploration</span>
+                                <span class="project-card-tag">Hearing-Impaired Art</span>
+                                <span class="project-card-tag">Exclusive</span>
+                            </div>
+                            <p class="project-card-description">
+                                Explore the splendid culture of the ancient Silk Road, experience intangible cultural
+                                heritage crafts with hearing-impaired artists, and feel the pulse of history.
+                            </p>
+                        </div>
+                        <div class="project-card-info">
+                            <span class="project-card-price">¥1280 Onwards</span>
+                            <a href="{{ url_for('xian') }}" class="project-card-button">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-destination="Guilin" data-price="899"
+                    data-theme="Natural Scenery Art Experience">
+                    <div class="project-card-image">
+                        <img src="{{ url_for('static', filename='img/tour_landscape.jpg') }}"
+                            alt="Landscape Painting Sketching">
+                    </div>
+                    <div class="project-card-content">
+                        <div>
+                            <h3 class="project-card-title">Landscape Scroll: Jiangnan Water Town Photography Tour</h3>
+                            <div class="project-card-tags">
+                                <span class="project-card-tag">Natural Scenery</span>
+                                <span class="project-card-tag">Photography</span>
+                                <span class="project-card-tag">Art Experience</span>
+                            </div>
+                            <p class="project-card-description">
+                                Immerse yourself in the poetic beauty of Jiangnan water towns, capture the unique charm
+                                of the water country through your lens, and inspire your artistic creativity.
+                            </p>
+                        </div>
+                        <div class="project-card-info">
+                            <span class="project-card-price">¥899 Onwards</span>
+                            <a href="{{ url_for('static', filename='img/tour_project_details.jpg') }}"
+                                class="project-card-button">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-destination="Shanghai" data-price="560"
+                    data-theme="Urban Cultural Exploration">
+                    <div class="project-card-image">
+                        <img src="{{ url_for('static', filename='img/tour_city_explore.jpeg') }}"
+                            alt="Urban Exploration Tour">
+                    </div>
+                    <div class="project-card-content">
+                        <div>
+                            <h3 class="project-card-title">Urban Pulse: Modern Architecture & Cultural Landmark Tour
+                            </h3>
+                            <div class="project-card-tags">
+                                <span class="project-card-tag">Urban</span>
+                                <span class="project-card-tag">Architecture</span>
+                            </div>
+                            <p class="project-card-description">
+                                Delve into the urban fabric, visit iconic buildings, and experience the modern and
+                                historical blend of the city's charm.
+                            </p>
+                        </div>
+                        <div class="project-card-info">
+                            <span class="project-card-price">¥560 Onwards</span>
+                            <a href="{{ url_for('static', filename='img/tour_project_details.jpg') }}"
+                                class="project-card-button">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-destination="Beijing" data-price="720"
+                    data-theme="History Cultural Exploration">
+                    <div class="project-card-image">
+                        <img src="{{ url_for('static', filename='img/tour_historical.jpg') }}"
+                            alt="Historical Sites Deep Dive">
+                    </div>
+                    <div class="project-card-content">
+                        <div>
+                            <h3 class="project-card-title">Timeless Charm: In-depth Exploration of Historical Sites</h3>
+                            <div class="project-card-tags">
+                                <span class="project-card-tag">History</span>
+                                <span class="project-card-tag">Historical Sites</span>
+                            </div>
+                            <p class="project-card-description">
+                                Travel through time, explore the footprints of ancient civilizations, and feel the
+                                profoundness and wisdom of history.
+                            </p>
+                        </div>
+                        <div class="project-card-info">
+                            <span class="project-card-price">¥720 Onwards</span>
+                            <a href="{{ url_for('static', filename='img/tour_project_details.jpg') }}"
+                                class="project-card-button">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-destination="Dali" data-price="2100"
+                    data-theme="Natural Scenery Outdoor Adventure">
+                    <div class="project-card-image">
+                        <img src="{{ url_for('static', filename='img/tour_dali_hiking.jpg') }}"
+                            alt="Cangshan Erhai Hike">
+                    </div>
+                    <div class="project-card-content">
+                        <div>
+                            <h3 class="project-card-title">Mystical Yunnan: Cangshan & Erhai Hiking Adventure</h3>
+                            <div class="project-card-tags">
+                                <span class="project-card-tag">Outdoor Adventure</span>
+                                <span class="project-card-tag">Natural Scenery</span>
+                                <span class="project-card-tag">Immersive Experience</span>
+                            </div>
+                            <p class="project-card-description">
+                                Challenge Cangshan, explore Erhai Lake, and find inner peace and strength amidst the
+                                magnificent mountains and waters of Yunnan.
+                            </p>
+                        </div>
+                        <div class="project-card-info">
+                            <span class="project-card-price">¥2100 Onwards</span>
+                            <a href="{{ url_for('static', filename='img/tour_project_details.jpg') }}"
+                                class="project-card-button">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-destination="Chengdu" data-price="950"
+                    data-theme="Food Tour Cultural Exploration">
+                    <div class="project-card-image">
+                        <img src="{{ url_for('static', filename='img/tour_sichuan_food.jpg') }}"
+                            alt="Chengdu Food Tour">
+                    </div>
+                    <div class="project-card-content">
+                        <div>
+                            <h3 class="project-card-title">Spicy Temptation: In-depth Chengdu Food & Culture Tour</h3>
+                            <div class="project-card-tags">
+                                <span class="project-card-tag">Food Tour</span>
+                                <span class="project-card-tag">Cultural Exploration</span>
+                                <span class="project-card-tag">Family Friendly</span>
+                            </div>
+                            <p class="project-card-description">
+                                Delve into the "Land of Abundance," savor authentic Sichuan cuisine, and experience
+                                Chengdu's relaxed lifestyle and unique leisure culture.
+                            </p>
+                        </div>
+                        <div class="project-card-info">
+                            <span class="project-card-price">¥950 Onwards</span>
+                            <a href="{{ url_for('static', filename='img/tour_project_details.jpg') }}"
+                                class="project-card-button">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pagination">
+                <a href="#">Previous Page</a>
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <span>...</span>
+                <a href="#">10</a>
+                <a href="#">Next Page</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Art Voyage</h4>
+                    <p>Art that Travels, Stories that Heal</p>
+                    <p>艺术随行，疗愈人心 </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>tel：025-12345678</p>
+                    <p>email：info@artvoyage.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 misy350 copyright</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for filtering functionality
+        function applyFilters() {
+            const searchInput = document.getElementById('search-input').value.toLowerCase();
+            const destinationSelect = document.getElementById('destination-select').value;
+            const priceRangeSelect = document.getElementById('price-range-select').value;
+            const themeSelect = document.getElementById('theme-select').value;
+
+            const projectCards = document.querySelectorAll('.project-card');
+
+            projectCards.forEach(card => {
+                const cardTitle = card.querySelector('.project-card-title').textContent.toLowerCase();
+                const cardDescription = card.querySelector('.project-card-description').textContent.toLowerCase();
+                const cardDestination = card.dataset.destination;
+                const cardPrice = parseFloat(card.dataset.price); // Get raw price from data-attribute
+                const cardThemes = card.dataset.theme ? card.dataset.theme.toLowerCase().split(' ') : []; // Split themes into an array
+
+                let isVisible = true;
+
+                // Search Filter
+                if (searchInput && !(cardTitle.includes(searchInput) || cardDescription.includes(searchInput))) {
+                    isVisible = false;
+                }
+
+                // Destination Filter
+                // Note: Destination values in HTML must match exactly those in the select options for filtering to work
+                if (destinationSelect && cardDestination !== destinationSelect) {
+                    isVisible = false;
+                }
+
+                // Price Filter
+                if (priceRangeSelect) {
+                    const [minPriceStr, maxPriceStr] = priceRangeSelect.split('-');
+                    const minPrice = parseFloat(minPriceStr);
+                    const maxPrice = maxPriceStr && maxPriceStr !== '' ? parseFloat(maxPriceStr) : Infinity;
+
+                    if (!(cardPrice >= minPrice && cardPrice <= maxPrice)) {
+                        isVisible = false;
+                    }
+                }
+
+                // Theme Filter
+                // Check if the selected theme (converted to lowercase) is included in the card's themes
+                if (themeSelect && !cardThemes.includes(themeSelect.toLowerCase())) {
+                    isVisible = false;
+                }
+
+                if (isVisible) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+
+            // Optional: display a message if no results found
+            const visibleCards = document.querySelectorAll('.project-card.active');
+            const noResultsMessageId = 'no-results-message';
+            let noResultsDiv = document.getElementById(noResultsMessageId);
+
+            if (visibleCards.length === 0) {
+                if (!noResultsDiv) {
+                    noResultsDiv = document.createElement('div');
+                    noResultsDiv.id = noResultsMessageId;
+                    noResultsDiv.style.textAlign = 'center';
+                    noResultsDiv.style.marginTop = '30px';
+                    noResultsDiv.style.fontSize = '18px';
+                    noResultsDiv.style.color = '#777';
+                    noResultsDiv.textContent = 'Sorry, no matching tour projects were found. Please try other filter criteria.';
+                    document.getElementById('tour-project-list').after(noResultsDiv);
+                }
+            } else {
+                if (noResultsDiv) {
+                    noResultsDiv.remove();
+                }
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('destination-select').value = '';
+            document.getElementById('price-range-select').value = '';
+            document.getElementById('theme-select').value = '';
+
+            // Show all cards again
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.classList.add('active');
+            });
+
+            // Remove no results message if it exists
+            const noResultsDiv = document.getElementById('no-results-message');
+            if (noResultsDiv) {
+                noResultsDiv.remove();
+            }
+        }
+
+        // Initial display: show all projects when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

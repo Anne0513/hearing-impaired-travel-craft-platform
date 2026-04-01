@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Product Payment Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .logo h1 {
+            color: #33513c;
+        }
+
+        .dropdown-content a {
+            margin: 1 auto;
+            color: #323f36;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            display: block;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .page-header {
+            background-color: #f0f8f4;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #43694e;
+            font-family: fantasy;
+            font-weight: bolder;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        form {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .product-img:hover {
+            transform: scale(1.05);
+        }
+
+        td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        input[type="text"] {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            width: 300px;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 0.5rem 1.5rem;
+            background-color: #85A982;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #6e8c6c;
+        }
+
+        .export-button {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        th,
+        td {
+            border: 1px solid #eee;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        th {
+            background-color: #85A982;
+            color: white;
+            font-weight: bold;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 1rem;
+            color: #888;
+        }
+
+        footer {
+            background-color: #d9e6d3;
+            color: #333333;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-section h4 {
+            color: #222222;
+            font-weight: bold;
+        }
+
+        .footer-section p {
+            color: #444444;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            display: block;
+            margin: 5% auto;
+            max-width: 600px;
+        }
+
+        .modal-content img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        .form-section {
+            margin-top: 3rem;
+            background-color: #f5f9f6;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section h2 {
+            text-align: center;
+            color: #43694e;
+            margin-bottom: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .form-row input {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-row button {
+            padding: 0.5rem 1.5rem;
+            background-color: #4B7557;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .form-row button:hover {
+            background-color: #3a5c46;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage Dashboard</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('homepage') }}">homepage</a></li>
+                <li><a href="{{ url_for('user') }}">User</a></li>
+                <li><a href="{{ url_for('travel_projects') }}">Travel</a></li>
+                <li><a href="{{ url_for('inventory') }}">Inventory</a></li>
+                <li class="dropdown">
+                    <a href="#" class="active">Transactions</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('payment_artwork') }}" class="active">Artwork Purchase Records</a>
+                        <a href="{{ url_for('payment_donation') }}">Donation & Fundraising Records</a>
+                        <a href="{{ url_for('order_records') }}">Order Records</a>
+                        <a href="{{ url_for('sales_statistics') }}">Sales Statistics</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login') }}">log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Art Product Payment Records</h1>
+            <p>Track all payments related to cultural and creative art products</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <form onsubmit="return searchTable(event)" method="POST" action="{{ url_for('submit_artwork') }}">
+
+            <label for="search">Search by email or product name:</label>
+            <input type="text" id="search" name="search" placeholder="Enter keyword">
+            <button type="submit">Search</button>
+        </form>
+        <p id="searchMessage" style="text-align: center; color: red; font-size: 0.95rem;"></p>
+
+
+        <table id="paymentTable">
+            <thead>
+                <tr>
+                    <th>User Email</th>
+                    <th>Product Name</th>
+                    <th>Payment Time</th>
+                    <th>Amount</th>
+                    <th>Payment Method</th>
+                    <th>Image</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>jane.doe@gmail.com</td>
+                    <td>Postcard Series</td>
+                    <td>2025-06-10</td>
+                    <td>¥35.00</td>
+                    <td>WeChat Pay</td>
+                    <td><img src="{{ url_for('static', filename='img/img2.jpg') }}" alt="Postcard" class="product-img"
+                            onclick="openModal(this.src)">
+                    </td>
+                </tr>
+                <tr>
+                    <td>michael.lee@outlook.com</td>
+                    <td>Silent Scenery Artbook</td>
+                    <td>2025-06-11</td>
+                    <td>¥68.00</td>
+                    <td>Alipay</td>
+                    <td><img src="{{ url_for('static', filename='img/img3.jpg') }}" alt="Artbook" class="product-img"
+                            onclick="openModal(this.src)"></td>
+                </tr>
+                <tr>
+                    <td>emily.wang@yahoo.com</td>
+                    <td>Ink Brush Notebook</td>
+                    <td>2025-06-12</td>
+                    <td>¥28.50</td>
+                    <td>Credit Card</td>
+                    <td><img src="{{ url_for('static', filename='img/img4.jpg') }}" alt="Notebook" class="product-img"
+                            onclick="openModal(this.src)">
+                    </td>
+                </tr>
+                <tr>
+                    <td>kevin.zhang@mail.com</td>
+                    <td>Minimalist Tote Bag</td>
+                    <td>2025-06-12</td>
+                    <td>¥42.00</td>
+                    <td>WeChat Pay</td>
+                    <td><img src="{{ url_for('static', filename='img/img5.jpg') }}" alt="Tote Bag" class="product-img"
+                            onclick="openModal(this.src)">
+                    </td>
+                </tr>
+                <tr>
+                    <td>sophia.liu@edu.cn</td>
+                    <td>Colorful Culture Mug</td>
+                    <td>2025-06-13</td>
+                    <td>¥55.00</td>
+                    <td>Bank Transfer</td>
+                    <td><img src="{{ url_for('static', filename='img/img6.jpg') }}" alt="Mug" class="product-img"
+                            onclick="openModal(this.src)"></td>
+                </tr>
+                <tr>
+                    <td>alex.chen@protonmail.com</td>
+                    <td>Watercolor Bookmark Set</td>
+                    <td>2025-06-14</td>
+                    <td>¥18.80</td>
+                    <td>Alipay</td>
+                    <td><img src="{{ url_for('static', filename='img/img7.jpg') }}" alt="Bookmark" class="product-img"
+                            onclick="openModal(this.src)">
+                    </td>
+                </tr>
+                {% for row in records %}
+                <tr>
+                    <td>{{ row.user_email }}</td>
+                    <td>{{ row.product_name }}</td>
+                    <td>{{ row.payment_time }}</td>
+                    <td>¥{{ row.amount }}</td>
+                    <td>{{ row.payment_method }}</td>
+                    <td><img src="{{ row.image_url }}" class="product-img" onclick="openModal(this.src)"></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align:center; color:gray;">No records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+
+
+
+        <div class="export-button">
+            <button onclick="exportToCSV()">Export CSV</button>
+        </div>
+
+        <section class="form-section">
+            <h2>Add New Payment Record</h2>
+            <form method="POST" action="{{ url_for('submit_artwork') }}">
+                <div class="form-row">
+                    <input type="email" name="user_email" id="emailInput" placeholder="User Email" required>
+                    <input type="text" name="product_name" id="productInput" placeholder="Product Name" required>
+                    <input type="date" name="payment_time" id="dateInput" required>
+                </div>
+
+                <div class="form-row">
+                    <input type="text" name="amount" id="amountInput" placeholder="Amount" required>
+                    <input type="text" name="payment_method" id="methodInput" placeholder="Payment Method" required>
+                    <input type="text" name="image_url" id="imageInput" placeholder="Image URL" required>
+                </div>
+
+                <div class="form-row">
+                    <button type="submit">Submit</button>
+                    <button type="reset">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <p>If no records are shown, try different keywords or refresh the page.</p>
+
+        <div id="imgModal" class="modal" onclick="closeModal()">
+            <span class="close">&times;</span>
+            <div class="modal-content">
+                <img id="modalImg" src="" alt="preview">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About the Project</h4>
+                    <p>ArtVoyage is committed to empowering deaf artists through online art exhibition and social
+                        support.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: support@artvoyage.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ArtVoyage Non-Profit Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openModal(src) {
+            document.getElementById("imgModal").style.display = "block";
+            document.getElementById("modalImg").src = src;
+        }
+
+        function closeModal() {
+            document.getElementById("imgModal").style.display = "none";
+        }
+
+        function exportToCSV() {
+            const table = document.getElementById("paymentTable");
+            const rows = table.querySelectorAll("tr");
+            let csv = [];
+            rows.forEach(row => {
+                const cols = row.querySelectorAll("td, th");
+                let rowData = [];
+                cols.forEach(col => rowData.push(col.innerText));
+                csv.push(rowData.join(","));
+            });
+
+            const blob = new Blob([csv.join("\n")], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.setAttribute("href", url);
+            a.setAttribute("download", "artwork_payment_records.csv");
+            a.click();
+        }
+    </script>
+
+
+
+    <script src="{{ url_for('static', filename='js/errorcript.js') }}"></script>
+</body>
+
+</html>

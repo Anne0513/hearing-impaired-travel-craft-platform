@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage Dashboard</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('homepage') }}">homepage</a></li>
+                <li><a href="{{ url_for('user')}}" class="active">User</a></li>
+                <li><a href="{{ url_for('travel_projects') }}">Travel</a></li>
+                <li><a href="{{ url_for('inventory') }}">Inventory</a></li>
+                <li class="dropdown">
+                    <a href="#">Transactions</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('payment_artwork') }}">Artwork Purchase Records</a>
+                        <a href="{{ url_for('payment_donation') }}">Donation & Fundraising Records</a>
+                        <a href="{{ url_for('order_records') }}">Order Records</a>
+                        <a href="{{ url_for('sales_statistics') }}">Sales Statistics</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login') }}">log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>User Management</h1>
+            <p>Manage user accounts and information</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="user-management">
+            <div class="search-section">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="userSearch" placeholder="Search by ID, email or phone...">
+                    <button id="clearSearch">Clear</button>
+                </div>
+            </div>
+
+            <div class="user-table-container">
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>UserID</th>
+                            <th>Username</th>
+                            <th>UserEmail</th>
+                            <th>Phone</th>
+                            <th>UserPassword</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.UserID }}</td>
+                            <td>{{ user.UserName }}</td>
+                            <td>{{ user.UserEmail }}</td>
+                            <td>{{ user.Phone }}</td>
+                            <td>••••••••</td>
+                            <td class="action-buttons">
+                                <!-- 修改这个按钮，添加edit-btn类 -->
+                                <button class="edit-btn" data-id="{{ user.UserID }}" data-username="{{ user.UserName }}"
+                                    data-email="{{ user.UserEmail }}" data-phone="{{ user.Phone }}">
+                                    Edit
+                                </button>
+
+                                <form method="POST" style="display:inline;">
+                                    <input type="hidden" name="userid" value="{{ user.UserID }}">
+                                    <input type="hidden" name="delete_user" value="1">
+                                    <button type="submit" class="delete-btn"
+                                        onclick="return confirm('Delete this user?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <!-- 编辑模态框 -->
+                <!-- 编辑模态框 -->
+                <div id="editModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2>Edit User</h2>
+                        <form method="POST" action="{{ url_for('edit_user') }}" id="editUserForm">
+                            <input type="hidden" name="userid" id="editUserId">
+                            <input type="hidden" name="edit_user" value="1">
+
+                            <label>User ID: <span id="displayId"></span></label>
+
+                            <label>Username:
+                                <input type="text" name="username" id="editUsername" required>
+                            </label>
+
+                            <label>Email:
+                                <input type="email" name="useremail" id="editEmail" required>
+                            </label>
+
+                            <label>Phone:
+                                <input type="tel" name="phone" id="editPhone" required>
+                            </label>
+
+                            <label>New Password (leave blank to keep current):
+                                <input type="password" name="userpassword" id="editPassword">
+                            </label>
+
+                            <div class="form-actions">
+                                <button type="button" id="cancelEdit">Cancel</button>
+                                <button type="submit">Save</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+
+                <!-- Delete Confirmation Modal -->
+                <div id="deleteModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <p>Confirm delete this user?</p>
+                        <form id="deleteForm" method="POST" action="{{ url_for('delete_user') }}">
+                            <input type="hidden" name="userid" id="deleteUserId">
+                            <button type="button" class="cancel-btn">Cancel</button>
+                            <button type="submit">Delete</button>
+                        </form>
+                    </div>
+                </div>
+
+
+            </div>
+            <script src="{{ url_for('static', filename='js/user.js') }}"></script>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Art that Travels, Stories that Heal</p>
+                    <p>艺术随行，疗愈人心 </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Tel: 025-12345678</p>
+                    <p>Email: info@artvoyage.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 misy350 copyright</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

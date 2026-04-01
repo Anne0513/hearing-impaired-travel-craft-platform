@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Handicraft Porcelain Vase - Art Voyage Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Page-specific styles (reused from tour details, with minor adjustments) */
+        .nav-links .dropdown {
+            position: relative;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            z-index: 100;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .nav-links .dropdown-content a {
+            color: #2c3e50;
+            padding: 12px 18px;
+            text-decoration: none;
+            display: block;
+            transition: background 0.2s;
+            border-radius: 5px;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #f2f2f2;
+            color: #85A982;
+        }
+
+        .main-content {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #85A982;
+            /* Consistent with new CSS theme color */
+            margin: 10px auto 0;
+        }
+
+        .product-details-grid {
+            /* Renamed for clarity, similar to project-details-grid */
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            /* Two-column layout: left main content, right sidebar */
+            gap: 40px;
+            align-items: flex-start;
+            /* Align sidebar content from the top */
+        }
+
+        @media (max-width: 992px) {
+            .product-details-grid {
+                grid-template-columns: 1fr;
+                /* Single column on smaller screens */
+            }
+        }
+
+        /* Left Main Content Section */
+        .main-info-section {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-title {
+            /* Renamed from .project-title */
+            font-size: 36px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* Image Gallery - Reused styles */
+        .image-gallery {
+            margin-bottom: 30px;
+        }
+
+        .main-image-container {
+            width: 100%;
+            height: 600px;
+            /* Modified: Increased height to make it longer */
+            background-color: #eee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            position: relative;
+            /* For positioning arrows */
+        }
+
+        .main-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Crop image to fill container */
+            border-radius: 8px;
+            transition: opacity 0.5s ease-in-out;
+            /* Smooth transition for image change */
+        }
+
+        /* Arrow buttons for image gallery */
+        .gallery-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            opacity: 0.8;
+            /* Slightly transparent by default */
+        }
+
+        .gallery-nav-btn:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+            opacity: 1;
+        }
+
+        .gallery-nav-btn.left {
+            left: 10px;
+        }
+
+        .gallery-nav-btn.right {
+            right: 10px;
+        }
+
+
+        .thumbnail-gallery {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            /* Allow scrolling if too many thumbnails */
+            padding-bottom: 5px;
+            /* Spacing for scrollbar */
+            justify-content: center;
+            /* Center thumbnails if fewer than max */
+        }
+
+        .thumbnail-gallery img {
+            width: 100px;
+            /* Fixed thumbnail width */
+            height: 100px;
+            /* Modified: Increased height to make it longer */
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .thumbnail-gallery img.active-thumbnail,
+        .thumbnail-gallery img:hover {
+            border-color: #85A982;
+            /* Highlight selected/hovered thumbnail */
+            transform: translateY(-2px);
+        }
+
+        /* Detailed Description */
+        .details-section h2 {
+            font-size: 28px;
+            color: #3f51b5;
+            /* Or use theme color */
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #85A982;
+            /* Underline for subheadings */
+        }
+
+        .details-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .details-section ul {
+            list-style: disc;
+            /* Bullet points */
+            margin-left: 25px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .details-section ul li {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        /* Right Sidebar Section */
+        .sidebar-section {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            /* Sticky positioning for sidebar */
+            top: 100px;
+            /* Distance from top, ensures it's not covered by navbar */
+        }
+
+        .price-tag {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #e67e22;
+            /* Price color */
+            margin-bottom: 25px;
+            padding: 10px 0;
+            background-color: #fffaf0;
+            /* Price background */
+            border-radius: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .form-group select,
+        .form-group input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .quantity-input-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .quantity-input-group button {
+            background-color: #eee;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .quantity-input-group button:hover {
+            background-color: #ddd;
+        }
+
+        .quantity-input-group input {
+            text-align: center;
+            appearance: textfield;
+            /* Standard property for compatibility */
+            -moz-appearance: textfield;
+            /* Remove arrows for Firefox number input */
+        }
+
+        .quantity-input-group input::-webkit-outer-spin-button,
+        .quantity-input-group input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            /* Remove arrows for Chrome/Safari number input */
+            margin: 0;
+        }
+
+        .quantity-input-group input[type="number"] {
+            flex-grow: 1;
+            margin: 0 5px;
+            min-width: 60px;
+            /* Ensure input field is wide enough */
+        }
+
+        .stock-info {
+            /* New style for stock info */
+            font-size: 15px;
+            color: #666;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .stock-info.in-stock {
+            color: #28a745;
+            /* Green for in stock */
+        }
+
+        .stock-info.out-of-stock {
+            color: #dc3545;
+            /* Red for out of stock */
+        }
+
+        .stock-info strong {
+            font-size: 17px;
+        }
+
+        .action-buttons {
+            /* Container for Add to Cart and Buy Now */
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .add-to-cart-button,
+        .buy-now-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            text-decoration: none;
+            /* For the 'Buy Now' button if it's a link */
+            display: block;
+            /* Ensure buttons take full width */
+        }
+
+        .add-to-cart-button {
+            background-color: #f0ad4e;
+            /* Orange for add to cart */
+            color: #fff;
+        }
+
+        .add-to-cart-button:hover {
+            background-color: #ec971f;
+            transform: translateY(-2px);
+        }
+
+        .buy-now-button {
+            background-color: #85A982;
+            /* Theme color for buy now */
+            color: #fff;
+            font-size: 20px;
+            /* Slightly larger for emphasis */
+        }
+
+        .buy-now-button:hover {
+            background-color: #729670;
+            /* Darker shade of theme color */
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home')  }}" >Home</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('touring') }}">Touring</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('visual') }}">Data Visualization</a>
+                    </div>
+                </li>
+                <li><a href="{{ url_for('products') }}" class="active">Products</a></li>
+                <li><a href="{{ url_for('personal') }}" >Personal Center</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login')  }}" >log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1 class="section-title">Cultural Product Details</h1>
+
+            <div class="product-details-grid">
+                <div class="main-info-section">
+                    <h1 class="product-title">Handicraft Porcelain Vase: "Silent Bloom" Series</h1>
+
+                    <div class="image-gallery">
+                        <div class="main-image-container">
+                            <img id="mainProductImage"
+                                src="{{ url_for('static', filename='img/placeholder_product_thumb_1.jpg') }}"
+                                alt="Handicraft Porcelain Vase Main Image 1">
+
+                            <button class="gallery-nav-btn left" onclick="navigateGallery(-1)">&#10094;</button>
+                            <button class="gallery-nav-btn right" onclick="navigateGallery(1)">&#10095;</button>
+                        </div>
+                        <div class="thumbnail-gallery" id="thumbnailGallery">
+                            <img src="{{ url_for('static', filename='img/placeholder_product_thumb_1.jpg') }}"
+                                data-main-src="{{ url_for('static', filename='img/placeholder_product_thumb_1.jpg') }}"
+                                alt="Vase Thumbnail 3" onclick="changeMainImage(this)">
+                            <img src="{{ url_for('static', filename='img/placeholder_product_thumb_2.jpg') }}"
+                                data-main-src="{{ url_for('static', filename='img/placeholder_product_thumb_2.jpg') }}"
+                                alt="Vase Thumbnail 3" onclick="changeMainImage(this)">
+                            <img src="{{ url_for('static', filename='img/placeholder_product_thumb_3.jpg') }}"
+                                data-main-src="{{ url_for('static', filename='img/placeholder_product_thumb_3.jpg') }}"
+                                alt="Vase Thumbnail 3" onclick="changeMainImage(this)">
+                            <img src="{{ url_for('static', filename='img/placeholder_product_thumb_4.jpg') }}"
+                                data-main-src="{{ url_for('static', filename='img/placeholder_product_thumb_4.jpg') }}"
+                                alt="Vase Thumbnail 3" onclick="changeMainImage(this)">
+
+                        </div>
+                    </div>
+
+                    <div class="details-section">
+                        <h2>Product Introduction</h2>
+                        <p>
+                            This exquisite porcelain vase from the "Silent Bloom" series is a masterpiece crafted by a
+                            talented hearing-impaired artist. Each piece is hand-painted with delicate floral patterns,
+                            symbolizing resilience and beauty. It's not just a decorative item, but a testament to the
+                            artist's dedication and unique perspective, bringing a sense of tranquility and artistic
+                            elegance to any space.
+                        </p>
+                        <p>
+                            By purchasing this vase, you are directly supporting the artistic endeavors and independent
+                            living of hearing-impaired artists, helping them share their silent voice through their
+                            beautiful creations.
+                        </p>
+
+                        <h2>Material & Craftsmanship</h2>
+                        <ul>
+                            <li><b>Material:</b> High-quality Jingdezhen ceramic, fired at high temperatures for
+                                durability and a smooth, lustrous finish.</li>
+                            <li><b>Craftsmanship:</b> Hand-thrown, hand-painted underglaze decoration. Each brushstroke
+                                is unique.</li>
+                            <li><b>Artist:</b> Designed and created by Liu Ming, a renowned hearing-impaired ceramic
+                                artist.</li>
+                        </ul>
+
+                        <h2>Dimensions</h2>
+                        <ul>
+                            <li><b>Height:</b> Approximately 25 cm (9.8 inches)</li>
+                            <li><b>Max Diameter:</b> Approximately 15 cm (5.9 inches)</li>
+                            <li><b>Weight:</b> Approximately 1.2 kg (2.6 lbs)</li>
+                        </ul>
+
+                        <h2>Care Instructions</h2>
+                        <p>
+                            To maintain the beauty of your vase, please clean gently with a soft, damp cloth. Avoid
+                            using abrasive cleaners or strong chemicals. Handle with care to prevent breakage. This vase
+                            is primarily for decorative purposes; if used for fresh flowers, ensure a protective liner
+                            is used to prevent water seepage over time.
+                        </p>
+
+                        <h2>Shipping Information</h2>
+                        <p>
+                            Each vase is carefully packed in custom-fitted, protective packaging to ensure safe
+                            delivery. Standard shipping usually takes 7-14 business days. Expedited shipping options are
+                            available at checkout.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="price-tag">¥388.00</div>
+
+                    <form method="post" action="{{ url_for('productsubmit') }}">
+                        <label for="stock-status">Stock Status</label>
+                        <p class="stock-info in-stock" id="stockStatus">
+                            In Stock: <strong>{{ stock if stock is defined else 15 }}</strong> pieces
+                        </p>
+
+                        <div class="form-group">
+                            <label for="quantity-select">Purchase Quantity</label>
+                            <div class="quantity-input-group">
+                                <button type="button" onclick="changeQuantity(-1)">-</button>
+                                <input type="number" id="quantity-select" name="quantity" value="1" min="1" max="15"
+                                    readonly>
+                                <button type="button" onclick="changeQuantity(1)">+</button>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="buy-now-button" type="submit">Buy Now</button>
+                        </div>
+                        {% if msg %}
+                        <p style="color:red;">{{ msg }}</p>
+                        {% endif %}
+                    </form>
+
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Art Voyage</h4>
+                    <p>Art that Travels, Stories that Heal</p>
+                    <p>艺术随行，疗愈人心 </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>tel：025-12345678</p>
+                    <p>email：info@artvoyage.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 misy350 copyright</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentImageIndex = 0; // Tracks the currently displayed image
+
+        // Function to update the main image and active thumbnail
+        function updateGallery(index) {
+            const mainImage = document.getElementById('mainProductImage');
+            const thumbnails = document.querySelectorAll('.thumbnail-gallery img');
+
+            // Ensure index is within bounds
+            if (index < 0) {
+                index = thumbnails.length - 1; // Loop to last image
+            } else if (index >= thumbnails.length) {
+                index = 0; // Loop to first image
+            }
+            currentImageIndex = index; // Update global index
+
+            const newMainSrc = thumbnails[currentImageIndex].getAttribute('data-main-src');
+
+            // Apply fade-out effect, then change src, then fade-in
+            mainImage.style.opacity = '0'; // Start fade out
+            setTimeout(() => {
+                mainImage.src = newMainSrc;
+                mainImage.style.opacity = '1'; // Fade in new image
+            }, 300); // Match this duration with CSS transition time
+
+            // Remove active class from all thumbnails
+            thumbnails.forEach(thumb => thumb.classList.remove('active-thumbnail'));
+            // Add active class to the current thumbnail
+            thumbnails[currentImageIndex].classList.add('active-thumbnail');
+
+            // Scroll the active thumbnail into view if necessary
+            thumbnails[currentImageIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        // Handles clicks on individual thumbnails
+        function changeMainImage(clickedThumbnail) {
+            const thumbnails = document.querySelectorAll('.thumbnail-gallery img');
+            const clickedIndex = Array.from(thumbnails).indexOf(clickedThumbnail);
+            if (clickedIndex !== -1 && clickedIndex !== currentImageIndex) {
+                updateGallery(clickedIndex);
+            }
+        }
+
+        // Handles clicks on left/right navigation arrows
+        function navigateGallery(direction) {
+            updateGallery(currentImageIndex + direction);
+        }
+
+        // JavaScript for Quantity Selector
+        function changeQuantity(delta) {
+            const quantityInput = document.getElementById('quantity-select');
+            let currentValue = parseInt(quantityInput.value);
+            const minValue = parseInt(quantityInput.min);
+            const maxValue = parseInt(quantityInput.max); // Max value usually stock quantity
+
+            let newValue = currentValue + delta;
+
+            if (newValue >= minValue && newValue <= maxValue) {
+                quantityInput.value = newValue;
+            } else if (newValue < minValue) {
+                quantityInput.value = minValue; // Prevent going below min
+            } else if (newValue > maxValue) {
+                quantityInput.value = maxValue; // Prevent going above max
+            }
+        }
+
+        // Initialize gallery on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const thumbnails = document.querySelectorAll('.thumbnail-gallery img');
+            if (thumbnails.length > 0) {
+                // Set the initial main image based on the first thumbnail's data-main-src
+                document.getElementById('mainProductImage').src = thumbnails[0].getAttribute('data-main-src');
+                thumbnails[0].classList.add('active-thumbnail');
+            }
+        });
+    </script>
+</body>
+
+</html>

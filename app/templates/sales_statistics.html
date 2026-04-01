@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Statistics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .logo h1 {
+            color: #33513c;
+        }
+
+        body {
+            font-family: Arial;
+            background: #f8f9f5;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #43694e;
+            font-size: 2rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: #6e8c6c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.6rem 1rem;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #43694e;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Art Voyage Dashboard</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('homepage') }}">homepage</a></li>
+                <li><a href="{{ url_for('user') }}">User</a></li>
+                <li><a href="{{ url_for('travel_projects') }}">Travel</a></li>
+                <li><a href="{{ url_for('inventory') }}">Inventory</a></li>
+                <li class="dropdown">
+                    <a href="#">Transactions</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('payment_artwork') }}">Artwork Purchase Records</a>
+                        <a href="{{ url_for('payment_donation') }}">Donation & Fundraising Records</a>
+                        <a href="{{ url_for('order_records') }}">Order Records</a>
+                        <a href="{{ url_for('sales_statistics') }}" class="active">Sales Statistics</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ url_for('login') }}">log in</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('register') }}">register</a>
+                    </div>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+
+
+    <br>
+    <div class="container">
+        <h1>Sales Statistics Submission</h1>
+        <br>
+        <p style="text-align:center; color:#666; margin-top:-1rem;">
+            Track and submit monthly product sales reports.
+        </p>
+
+        <form method="POST" action="{{ url_for('submit_statistics') }}">
+            <input type="text" name="statistic_id" placeholder="Statistic ID" required>
+            <input type="text" name="product_name" placeholder="Product Name" required>
+            <input type="number" name="total_sales" placeholder="Total Sales (e.g. 500)">
+            <input type="number" name="total_revenue" placeholder="Total Revenue (¥)">
+            <input type="date" name="statistic_date" placeholder="Statistics Date" required>
+            <textarea name="comments" placeholder="Comments or Summary (optional)" rows="4"></textarea>
+            <button type="submit">Submit</button>
+            <button type="reset">Clear</button>
+        </form>
+
+
+    </div>
+</body>
+
+</html>
